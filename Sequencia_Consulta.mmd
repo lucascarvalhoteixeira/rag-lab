@@ -1,0 +1,41 @@
+sequenceDiagram
+    actor U as Auditor / operador (CLI / curl)
+    participant I as Lambda Ingest (Python 3.12)
+    participant A as API Gateway (HTTP API)
+    participant Q as Lambda Ask (Python 3.12)
+    participant S as Amazon S3 (index.json)
+    participant G as Gemini API (externo Google)
+    participant D as DynamoDB (auditrag-log)
+    participant C as CloudWatch Logs
+    Note over U,C: Pré-condição: Ingest já leu guias do S3, gerou embeddings, gravou index.json e logs. Não participa de /ask.
+    U->>A: POST /ask {question}
+    A->>Q: Invoca handler
+    Note over Q: Valida pergunta e cria request_id (400 se vazia)
+    opt Cache vazio
+        Q->>S: GET index.json
+        S-->>Q: Trechos e vetores
+    end
+    Note over Q: Se índice ausente, 409; registro ainda é tentado
+    Q->>G: Embedding da pergunta
+    G-->>Q: Vetor normalizado
+    Note over Q: Busca local Top-4 e monta prompt com fontes
+    Q->>G: Geração com prompt e contexto
+    alt Gemini responde com sucesso
+        G-->>Q: Resposta e uso de tokens
+        Q->>D: finally: tenta gravar consulta e latência
+        opt Falha no put_item
+            Q->>C: Imprime erro
+        end
+        Q-->>A: HTTP 200: answer, sources, tokens, ID
+        A-->>U: HTTP 200 + JSON
+    else Gemini retorna HTTP 429
+        G-->>Q: GeminiError(429)
+        Q->>D: finally: tenta gravar gemini_429 e latência
+        opt Falha no put_item
+            Q->>C: Imprime erro
+        end
+        Q-->>A: HTTP 503: cota esgotada + ID
+        A-->>U: HTTP 503 + mensagem
+    end
+    Note over Q,C: Logs da Lambda; falha de put_item é impressa e não altera resposta HTTP
+    Note over Q,G: Outros GeminiError: 502 (inclusive embedding); exceção genérica: 500; timeout pode interromper
