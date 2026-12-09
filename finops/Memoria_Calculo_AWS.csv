@@ -1,0 +1,12 @@
+﻿Serviço;Unidade;Quantidade mensal;Tarifa USD/unidade;Custo USD/mês;Origem / premissa
+API Gateway HTTP;Chamadas;1100.000000000000;0.000001000000;0.001100000000;1 por consulta
+Lambda Ask;Invocações;1100.000000000000;0.000000200000;0.000220000000;1 por consulta
+Lambda Ask;GB-s;669.192857142857;0.000016666700;0.011153236592;512 MB x duração faturável média
+S3 Standard;GB-mês;0.000079801306;0.023000000000;0.000001835430;85.686 bytes
+S3 Standard;GET;1100.000000000000;0.000000400000;0.000440000000;1 GET/consulta, sem cache
+DynamoDB Standard;WRU;1100.000000000000;0.000000625000;0.000687500000;"1 WRU/consulta; item até 1 KiB"
+DynamoDB Standard;GB-mês;0.001049041748;0.250000000000;0.000262260437;Estoque ao fim do primeiro mês
+CloudWatch Logs;GB ingerido;0.001049041748;0.500000000000;0.000524520874;1 KiB/consulta
+CloudWatch Logs;GB-mês;0.000244776408;0.030000000000;0.000007343292;"Retenção 7 dias; sem compressão"
+Transferência internet;GB saída;0.010490417480;0.090000000000;0.000944137573;10 KiB/consulta, sem franquia
+TOTAL AWS;;;;0.015340834199;Estimativa bruta independente; comparar com PDF oficial AWS de 09/12/2026 (total exibido 0.00 USD)

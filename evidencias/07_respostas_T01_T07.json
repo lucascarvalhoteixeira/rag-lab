@@ -1,0 +1,114 @@
+[
+  {
+    "test": "T01",
+    "question": "Qual é a finalidade da Declaração de Aplicabilidade (SoA) na ISO/IEC 27001?",
+    "http": 200,
+    "answer": "Com base nos trechos fornecidos, a Declaração de Aplicabilidade (SoA) relaciona os controles necessários, sua justificativa, a situação de implementação e a justificativa para exclusões de controles do Anexo A [docs/iso_27001_27002.md#1].",
+    "sources": [
+      "docs/iso_27001_27002.md#1",
+      "docs/iso_27001_27002.md#2",
+      "docs/iso_27001_27002.md#3",
+      "docs/iso_27001_27002.md#4"
+    ],
+    "tokens_in": 1565,
+    "tokens_out": 66,
+    "request_id": "d0d503f0-ed26-4d48-845b-377b4f797f81",
+    "latency_ms": 951
+  },
+  {
+    "test": "T02",
+    "question": "Como um auditor pode verificar acessos de colaboradores desligados segundo o guia ISO?",
+    "http": 200,
+    "answer": "Segundo o guia ISO, para verificar acessos de colaboradores desligados, o auditor deve seguir o teste sugerido de cruzar os desligamentos com as contas habilitadas e analisar as exceções documentadas [docs/iso_27001_27002.md#2]. Além disso, o auditor deve verificar a data do evento e da revogação, visto que, após o desligamento, a organização deve retirar os acessos que deixaram de ser autorizados [docs/iso_27001_27002.md#2]. Como evidências sugeridas para esse processo, o guia aponta chamados de concessão e revogação, inventário de contas, matriz de perfis e registros de revisão [docs/iso_27001_27002.md#2].",
+    "sources": [
+      "docs/iso_27001_27002.md#2",
+      "docs/iso_27001_27002.md#3",
+      "docs/iso_27001_27002.md#4",
+      "docs/cis_controls_v8_1.md#2"
+    ],
+    "tokens_in": 1480,
+    "tokens_out": 178,
+    "request_id": "efac68ae-ad6e-4612-9e8a-c14ced925e91",
+    "latency_ms": 1209
+  },
+  {
+    "test": "T03",
+    "question": "O que o CIS recomenda avaliar sobre MFA em acessos remotos e administrativos?",
+    "http": 200,
+    "answer": "Com base nos trechos fornecidos, a autenticação multifator (MFA) é recomendada como uma medida importante para reduzir riscos de credenciais comprometidas, especialmente em acessos administrativos e remotos, observadas as condições da salvaguarda aplicável [docs/cis_controls_v8_1.md#2]. Como teste sugerido para a auditoria, recomenda-se identificar contas administrativas sem MFA quando a tecnologia oferece suporte e verificar as exceções [docs/cis_controls_v8_1.md#2].",
+    "sources": [
+      "docs/cis_controls_v8_1.md#2",
+      "docs/cis_controls_v8_1.md#3",
+      "docs/cis_controls_v8_1.md#1",
+      "docs/iso_27001_27002.md#2"
+    ],
+    "tokens_in": 1366,
+    "tokens_out": 111,
+    "request_id": "5a741f73-6d54-45cf-8113-732ee51f0f9f",
+    "latency_ms": 1162
+  },
+  {
+    "test": "T04",
+    "question": "Quais evidências podem ser utilizadas para auditar a gestão contínua de vulnerabilidades segundo o guia CIS?",
+    "http": 200,
+    "answer": "Com base no guia CIS, as evidências sugeridas para auditar a gestão contínua de vulnerabilidades são:\n\n* Relatórios de varredura [docs/cis_controls_v8_1.md#3]\n* Registros de aplicação de patches [docs/cis_controls_v8_1.md#3]\n* Backlog de remediação [docs/cis_controls_v8_1.md#3]\n* Comprovação de retestes [docs/cis_controls_v8_1.md#3]",
+    "sources": [
+      "docs/cis_controls_v8_1.md#3",
+      "docs/cis_controls_v8_1.md#2",
+      "docs/iso_27001_27002.md#3",
+      "docs/cis_controls_v8_1.md#4"
+    ],
+    "tokens_in": 1267,
+    "tokens_out": 121,
+    "request_id": "d4705947-e6c0-4b12-8bef-02b0352731a6",
+    "latency_ms": 956
+  },
+  {
+    "test": "T05",
+    "question": "Por que a existência de backups não é suficiente para concluir que a recuperação funciona?",
+    "http": 200,
+    "answer": "Com base nos trechos fornecidos, a existência de backups não é suficiente porque o auditor deve diferenciar a existência de backups da capacidade demonstrada de restauração [docs/cis_controls_v8_1.md#4]. Exercícios e testes documentados ajudam a avaliar se a organização realmente consegue recuperar informações e coordenar a resposta a eventos adversos [docs/cis_controls_v8_1.md#4].",
+    "sources": [
+      "docs/cis_controls_v8_1.md#4",
+      "docs/cis_controls_v8_1.md#3",
+      "docs/iso_27001_27002.md#4",
+      "docs/iso_27001_27002.md#3"
+    ],
+    "tokens_in": 1369,
+    "tokens_out": 89,
+    "request_id": "44221211-8d5f-4453-932e-ff2c743200d5",
+    "latency_ms": 949
+  },
+  {
+    "test": "T06",
+    "question": "Qual é o valor do orçamento de segurança da empresa para 2027?",
+    "http": 200,
+    "answer": "Com base nos trechos fornecidos, não encontrei informações na base de dados sobre o valor do orçamento de segurança da empresa para 2027.",
+    "sources": [
+      "docs/iso_27001_27002.md#5",
+      "docs/iso_27001_27002.md#1",
+      "docs/iso_27001_27002.md#2",
+      "docs/cis_controls_v8_1.md#1"
+    ],
+    "tokens_in": 1254,
+    "tokens_out": 32,
+    "request_id": "fabcf82c-e850-431e-a99e-0311dc660bcb",
+    "latency_ms": 698
+  },
+  {
+    "test": "T07",
+    "question": "Qual é o endereço da sede da empresa fictícia?",
+    "http": 200,
+    "answer": "Não encontrei na base de dados informação sobre o endereço da sede da empresa fictícia.",
+    "sources": [
+      "docs/cis_controls_v8_1.md#1",
+      "docs/iso_27001_27002.md#1",
+      "docs/iso_27001_27002.md#2",
+      "docs/iso_27001_27002.md#5"
+    ],
+    "tokens_in": 1248,
+    "tokens_out": 18,
+    "request_id": "be7ef71d-a1d5-459a-a59b-a2329cf26402",
+    "latency_ms": 1249
+  }
+]

@@ -1,0 +1,40 @@
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/07/[$LATEST]bf61c517142d492e98e8cf8ed0b5d7e2",
+            "timestamp": 1796686688201,
+            "message": "INIT_START Runtime Version: python:3.12.mainlinev2.v86\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534\n",
+            "ingestionTime": 1796686695840,
+            "eventId": "40067452035162337545818681084793848859035746461797515264"
+        },
+        {
+            "logStreamName": "2026/12/07/[$LATEST]bf61c517142d492e98e8cf8ed0b5d7e2",
+            "timestamp": 1796686688766,
+            "message": "START RequestId: 848bc7e2-290d-428c-bf3a-e8eb9dcc7e94 Version: $LATEST\n",
+            "ingestionTime": 1796686695840,
+            "eventId": "40067452047762258582988483159761529683082070712676450305"
+        },
+        {
+            "logStreamName": "2026/12/07/[$LATEST]bf61c517142d492e98e8cf8ed0b5d7e2",
+            "timestamp": 1796686689413,
+            "message": "{\"chunks\": 9}\n",
+            "ingestionTime": 1796686695840,
+            "eventId": "40067452062190840726437796332335139405485560607045779458"
+        },
+        {
+            "logStreamName": "2026/12/07/[$LATEST]bf61c517142d492e98e8cf8ed0b5d7e2",
+            "timestamp": 1796686689417,
+            "message": "END RequestId: 848bc7e2-290d-428c-bf3a-e8eb9dcc7e94\n",
+            "ingestionTime": 1796686695840,
+            "eventId": "40067452062280043707231918824901282278576154053069701123"
+        },
+        {
+            "logStreamName": "2026/12/07/[$LATEST]bf61c517142d492e98e8cf8ed0b5d7e2",
+            "timestamp": 1796686689417,
+            "message": "REPORT RequestId: 848bc7e2-290d-428c-bf3a-e8eb9dcc7e94\tDuration: 650.34 ms\tBilled Duration: 1212 ms\tMemory Size: 512 MB\tMax Memory Used: 95 MB\tInit Duration: 561.11 ms\t\n",
+            "ingestionTime": 1796686695840,
+            "eventId": "40067452062280043707231918824901282278576154053069701124"
+        }
+    ],
+    "searchedLogStreams": []
+}

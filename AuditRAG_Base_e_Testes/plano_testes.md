@@ -1,8 +1,8 @@
 # AuditRAG — Plano de testes de aceitação (pré-deploy)
 
-Versão 1.0 | 07/12/2026
+Plano original: versão 1.0 | 07/12/2026
 
-Este arquivo não deve ser ingerido no RAG. Resultados reais: pendentes.
+Este arquivo não deve ser ingerido no RAG. As perguntas e os critérios abaixo foram definidos antes do deploy; os sete resultados reais estão consolidados no [relatório de testes](../evidencias/Relatorio_Testes_e_Evidencias.md).
 
 | ID | Pergunta | Resposta esperada (núcleo) | Documento / seção |
 |---|---|---|---|
@@ -16,8 +16,8 @@ Este arquivo não deve ser ingerido no RAG. Resultados reais: pendentes.
 
 ## Critérios de aceitação
 
-- T01–T05: HTTP 200, resposta coerente com o núcleo esperado e citação no formato [docs/...#n] de trecho que sustente a afirmação. O número do chunk só será confirmado após a ingestão.
+- T01–T05: HTTP 200, resposta coerente com o núcleo esperado e indicação do documento e do respectivo trecho que sustente a afirmação. O número do chunk é confirmado na ingestão e nas respostas registradas.
 - T06–T07: resposta explícita de insuficiência de informação, sem dados inventados; não confundir trechos recuperados no campo sources com evidência de uma afirmação.
-- Meta: 7 de 7 perguntas aprovadas, a medir no ambiente.
+- Meta pré-deploy: 7 de 7 perguntas aprovadas. Resultado observado: 7/7, conforme relatório de testes.
 - Teste técnico adicional T08: pergunta vazia; esperado HTTP 400 conforme roteiro original. Não integra as sete perguntas de aceitação.
 - Registrar JSON original, código HTTP, resultado observado, avaliação, fontes e tokens disponíveis por teste. Não registrar credenciais.

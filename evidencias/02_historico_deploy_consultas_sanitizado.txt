@@ -1,0 +1,585 @@
+Trecho posterior de terminal recebido do aluno. Identificadores mascarados. Não é captura contínua desde o início.
+
+      + arn           = (known after apply)
+      + auto_deploy   = true
+      + deployment_id = (known after apply)
+      + execution_arn = (known after apply)
+      + id            = (known after apply)
+      + invoke_url    = (known after apply)
+      + name          = "$default"
+      + tags_all      = (known after apply)
+
+      + default_route_settings {
+          + data_trace_enabled       = false
+          + detailed_metrics_enabled = false
+          + logging_level            = (known after apply)
+          + throttling_burst_limit   = 5
+          + throttling_rate_limit    = 2
+        }
+    }
+
+  # aws_cloudwatch_log_group.ask will be created
+  + resource "aws_cloudwatch_log_group" "ask" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/auditrag-ask"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 7
+      + skip_destroy      = false
+      + tags_all          = (known after apply)
+    }
+
+  # aws_cloudwatch_log_group.ingest will be created
+  + resource "aws_cloudwatch_log_group" "ingest" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/auditrag-ingest"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 7
+      + skip_destroy      = false
+      + tags_all          = (known after apply)
+    }
+
+  # aws_dynamodb_table.log will be created
+  + resource "aws_dynamodb_table" "log" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "request_id"
+      + id               = (known after apply)
+      + name             = "auditrag-log"
+      + read_capacity    = (known after apply)
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = (known after apply)
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "request_id"
+          + type = "S"
+        }
+
+      + point_in_time_recovery (known after apply)
+
+      + server_side_encryption (known after apply)
+
+      + ttl (known after apply)
+    }
+
+  # aws_lambda_function.ask will be created
+  + resource "aws_lambda_function" "ask" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./build/lambda.zip"
+      + function_name                  = "auditrag-ask"
+      + handler                        = "ask.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 512
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = "arn:aws:iam::[CONTA-AWS]:role/LabRole"
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "INvGmuIoNZepipdmzRixAGXJjTjBcVp7PsdD29O2HxU="
+      + source_code_size               = (known after apply)
+      + tags_all                       = (known after apply)
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "BUCKET"           = "auditrag-docs-[CONTA-AWS]"
+              + "EMBED_MODEL"      = "gemini-embedding-001"
+              + "GEMINI_API_KEY"   = (sensitive value)
+              + "GEMINI_MODEL"     = "gemini-3.5-flash-lite"
+              + "LOG_TABLE"        = "auditrag-log"
+              + "MAX_OUTPUT_TOKEN" = "512"
+              + "TOP_K"            = "4"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # aws_lambda_function.ingest will be created
+  + resource "aws_lambda_function" "ingest" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./build/lambda.zip"
+      + function_name                  = "auditrag-ingest"
+      + handler                        = "ingest.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 512
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = "arn:aws:iam::[CONTA-AWS]:role/LabRole"
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "INvGmuIoNZepipdmzRixAGXJjTjBcVp7PsdD29O2HxU="
+      + source_code_size               = (known after apply)
+      + tags_all                       = (known after apply)
+      + timeout                        = 120
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "BUCKET"           = "auditrag-docs-[CONTA-AWS]"
+              + "EMBED_MODEL"      = "gemini-embedding-001"
+              + "GEMINI_API_KEY"   = (sensitive value)
+              + "GEMINI_MODEL"     = "gemini-3.5-flash-lite"
+              + "LOG_TABLE"        = "auditrag-log"
+              + "MAX_OUTPUT_TOKEN" = "512"
+              + "TOP_K"            = "4"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # aws_lambda_permission.api will be created
+  + resource "aws_lambda_permission" "api" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "auditrag-ask"
+      + id                  = (known after apply)
+      + principal           = "apigateway.amazonaws.com"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowApiGateway"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.docs will be created
+  + resource "aws_s3_bucket_public_access_block" "docs" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = "auditrag-docs-[CONTA-AWS]"
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_url         = (known after apply)
+  + bucket          = "auditrag-docs-[CONTA-AWS]"
+  + ingest_function = "auditrag-ingest"
+  + log_table       = "auditrag-log"
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
+auditrag $ terraform apply
+data.archive_file.code: Reading...
+data.archive_file.code: Read complete after 0s [id=33bd4231bff42561d35611b9439aff39ad7ef5eb]
+data.aws_caller_identity.current: Reading...
+data.aws_iam_role.lab: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=[CONTA-AWS]]
+data.aws_s3_bucket.docs: Reading...
+data.aws_iam_role.lab: Read complete after 0s [id=LabRole]
+data.aws_s3_bucket.docs: Read complete after 0s [id=auditrag-docs-[CONTA-AWS]]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_apigatewayv2_api.http will be created
+  + resource "aws_apigatewayv2_api" "http" {
+      + api_endpoint                 = (known after apply)
+      + api_key_selection_expression = "$request.header.x-api-key"
+      + arn                          = (known after apply)
+      + execution_arn                = (known after apply)
+      + id                           = (known after apply)
+      + ip_address_type              = (known after apply)
+      + name                         = "auditrag-api"
+      + protocol_type                = "HTTP"
+      + route_selection_expression   = "$request.method $request.path"
+      + tags_all                     = (known after apply)
+    }
+
+  # aws_apigatewayv2_integration.ask will be created
+  + resource "aws_apigatewayv2_integration" "ask" {
+      + api_id                                    = (known after apply)
+      + connection_type                           = "INTERNET"
+      + id                                        = (known after apply)
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "AWS_PROXY"
+      + integration_uri                           = (known after apply)
+      + payload_format_version                    = "2.0"
+      + timeout_milliseconds                      = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.ask will be created
+  + resource "aws_apigatewayv2_route" "ask" {
+      + api_id             = (known after apply)
+      + api_key_required   = false
+      + authorization_type = "NONE"
+      + id                 = (known after apply)
+      + route_key          = "POST /ask"
+      + target             = (known after apply)
+    }
+
+  # aws_apigatewayv2_stage.default will be created
+  + resource "aws_apigatewayv2_stage" "default" {
+      + api_id        = (known after apply)
+      + arn           = (known after apply)
+      + auto_deploy   = true
+      + deployment_id = (known after apply)
+      + execution_arn = (known after apply)
+      + id            = (known after apply)
+      + invoke_url    = (known after apply)
+      + name          = "$default"
+      + tags_all      = (known after apply)
+
+      + default_route_settings {
+          + data_trace_enabled       = false
+          + detailed_metrics_enabled = false
+          + logging_level            = (known after apply)
+          + throttling_burst_limit   = 5
+          + throttling_rate_limit    = 2
+        }
+    }
+
+  # aws_cloudwatch_log_group.ask will be created
+  + resource "aws_cloudwatch_log_group" "ask" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/auditrag-ask"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 7
+      + skip_destroy      = false
+      + tags_all          = (known after apply)
+    }
+
+  # aws_cloudwatch_log_group.ingest will be created
+  + resource "aws_cloudwatch_log_group" "ingest" {
+      + arn               = (known after apply)
+      + id                = (known after apply)
+      + log_group_class   = (known after apply)
+      + name              = "/aws/lambda/auditrag-ingest"
+      + name_prefix       = (known after apply)
+      + retention_in_days = 7
+      + skip_destroy      = false
+      + tags_all          = (known after apply)
+    }
+
+  # aws_dynamodb_table.log will be created
+  + resource "aws_dynamodb_table" "log" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "request_id"
+      + id               = (known after apply)
+      + name             = "auditrag-log"
+      + read_capacity    = (known after apply)
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = (known after apply)
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "request_id"
+          + type = "S"
+        }
+
+      + point_in_time_recovery (known after apply)
+
+      + server_side_encryption (known after apply)
+
+      + ttl (known after apply)
+    }
+
+  # aws_lambda_function.ask will be created
+  + resource "aws_lambda_function" "ask" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./build/lambda.zip"
+      + function_name                  = "auditrag-ask"
+      + handler                        = "ask.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 512
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = "arn:aws:iam::[CONTA-AWS]:role/LabRole"
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "INvGmuIoNZepipdmzRixAGXJjTjBcVp7PsdD29O2HxU="
+      + source_code_size               = (known after apply)
+      + tags_all                       = (known after apply)
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "BUCKET"           = "auditrag-docs-[CONTA-AWS]"
+              + "EMBED_MODEL"      = "gemini-embedding-001"
+              + "GEMINI_API_KEY"   = (sensitive value)
+              + "GEMINI_MODEL"     = "gemini-3.5-flash-lite"
+              + "LOG_TABLE"        = "auditrag-log"
+              + "MAX_OUTPUT_TOKEN" = "512"
+              + "TOP_K"            = "4"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # aws_lambda_function.ingest will be created
+  + resource "aws_lambda_function" "ingest" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./build/lambda.zip"
+      + function_name                  = "auditrag-ingest"
+      + handler                        = "ingest.handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 512
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = "arn:aws:iam::[CONTA-AWS]:role/LabRole"
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "INvGmuIoNZepipdmzRixAGXJjTjBcVp7PsdD29O2HxU="
+      + source_code_size               = (known after apply)
+      + tags_all                       = (known after apply)
+      + timeout                        = 120
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "BUCKET"           = "auditrag-docs-[CONTA-AWS]"
+              + "EMBED_MODEL"      = "gemini-embedding-001"
+              + "GEMINI_API_KEY"   = (sensitive value)
+              + "GEMINI_MODEL"     = "gemini-3.5-flash-lite"
+              + "LOG_TABLE"        = "auditrag-log"
+              + "MAX_OUTPUT_TOKEN" = "512"
+              + "TOP_K"            = "4"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # aws_lambda_permission.api will be created
+  + resource "aws_lambda_permission" "api" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "auditrag-ask"
+      + id                  = (known after apply)
+      + principal           = "apigateway.amazonaws.com"
+      + source_arn          = (known after apply)
+      + statement_id        = "AllowApiGateway"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.docs will be created
+  + resource "aws_s3_bucket_public_access_block" "docs" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = "auditrag-docs-[CONTA-AWS]"
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_url         = (known after apply)
+  + bucket          = "auditrag-docs-[CONTA-AWS]"
+  + ingest_function = "auditrag-ingest"
+  + log_table       = "auditrag-log"
+
+Do you want to perform these actions?
+  Terraform will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+aws_cloudwatch_log_group.ingest: Creating...
+aws_s3_bucket_public_access_block.docs: Creating...
+aws_cloudwatch_log_group.ask: Creating...
+aws_apigatewayv2_api.http: Creating...
+aws_dynamodb_table.log: Creating...
+aws_cloudwatch_log_group.ask: Creation complete after 0s [id=/aws/lambda/auditrag-ask]
+aws_cloudwatch_log_group.ingest: Creation complete after 0s [id=/aws/lambda/auditrag-ingest]
+aws_s3_bucket_public_access_block.docs: Creation complete after 0s [id=auditrag-docs-[CONTA-AWS]]
+aws_apigatewayv2_api.http: Creation complete after 0s [id=[ID-API]]
+aws_apigatewayv2_stage.default: Creating...
+aws_apigatewayv2_stage.default: Creation complete after 0s [id=$default]
+aws_dynamodb_table.log: Still creating... [00m10s elapsed]
+aws_dynamodb_table.log: Creation complete after 12s [id=auditrag-log]
+aws_lambda_function.ask: Creating...
+aws_lambda_function.ingest: Creating...
+aws_lambda_function.ask: Creation complete after 7s [id=auditrag-ask]
+aws_lambda_permission.api: Creating...
+aws_apigatewayv2_integration.ask: Creating...
+aws_lambda_permission.api: Creation complete after 0s [id=AllowApiGateway]
+aws_apigatewayv2_integration.ask: Creation complete after 0s [id=izzy0pd]
+aws_apigatewayv2_route.ask: Creating...
+aws_apigatewayv2_route.ask: Creation complete after 0s [id=bjt18hv]
+aws_lambda_function.ingest: Still creating... [00m10s elapsed]
+aws_lambda_function.ingest: Creation complete after 13s [id=auditrag-ingest]
+
+Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+api_url = "[ENDPOINT-REMOVIDO]"
+bucket = "auditrag-docs-[CONTA-AWS]"
+ingest_function = "auditrag-ingest"
+log_table = "auditrag-log"
+auditrag $ BUCKET=$(terraform output -raw bucket)
+auditrag $ aws s3 cp AuditRAG_Base_e_Testes/docs-auditoria/ "s3://$BUCKET/docs/" --recursive
+upload: AuditRAG_Base_e_Testes/docs-auditoria/iso_27001_27002.md to s3://auditrag-docs-[CONTA-AWS]/docs/iso_27001_27002.md
+upload: AuditRAG_Base_e_Testes/docs-auditoria/cis_controls_v8_1.md to s3://auditrag-docs-[CONTA-AWS]/docs/cis_controls_v8_1.md
+auditrag $ aws s3 ls "s3://$BUCKET/docs/" --recursive
+2026-12-07 23:36:54       4370 docs/cis_controls_v8_1.md
+2026-12-07 23:36:54       4539 docs/iso_27001_27002.md
+auditrag $ aws lambda invoke --function-name "$(terraform output -raw ingest_function)" /tmp/auditrag-ingest.json
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+auditrag $ cat /tmp/auditrag-ingest.json
+{"ok": true, "chunks": 9}auditrag $ 
+auditrag $ aws s3 ls "s3://$BUCKET/index.json"
+2026-12-07 23:38:10      76777 index.json
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Qual é a finalidade da Declaração de Aplicabilidade (SoA) na ISO/IEC 27001?"}'
+{"answer": "Com base nos trechos fornecidos, a Declaração de Aplicabilidade (SoA) relaciona os controles necessários, sua justificativa, a situação de implementação e a justificativa para exclusões de controles do Anexo A [docs/iso_27001_27002.md#1].", "sources": ["docs/iso_27001_27002.md#1", "docs/iso_27001_27002.md#2", "docs/iso_27001_27002.md#3", "docs/iso_27001_27002.md#4"], "tokens_in": 1565, "tokens_out": 66, "request_id": "d0d503f0-ed26-4d48-845b-377b4f797f81"}
+HTTP 200
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Como um auditor pode verificar acessos de colaboradores desligados segundo o guia ISO?"}'
+{"answer": "Segundo o guia ISO, para verificar acessos de colaboradores desligados, o auditor deve seguir o teste sugerido de cruzar os desligamentos com as contas habilitadas e analisar as exceções documentadas [docs/iso_27001_27002.md#2]. Além disso, o auditor deve verificar a data do evento e da revogação, visto que, após o desligamento, a organização deve retirar os acessos que deixaram de ser autorizados [docs/iso_27001_27002.md#2]. Como evidências sugeridas para esse processo, o guia aponta chamados de concessão e revogação, inventário de contas, matriz de perfis e registros de revisão [docs/iso_27001_27002.md#2].", "sources": ["docs/iso_27001_27002.md#2", "docs/iso_27001_27002.md#3", "docs/iso_27001_27002.md#4", "docs/cis_controls_v8_1.md#2"], "tokens_in": 1480, "tokens_out": 178, "request_id": "efac68ae-ad6e-4612-9e8a-c14ced925e91"}
+HTTP 200
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"O que o CIS recomenda avaliar sobre MFA em acessos remotos e administrativos?"}'
+{"answer": "Com base nos trechos fornecidos, a autenticação multifator (MFA) é recomendada como uma medida importante para reduzir riscos de credenciais comprometidas, especialmente em acessos administrativos e remotos, observadas as condições da salvaguarda aplicável [docs/cis_controls_v8_1.md#2]. Como teste sugerido para a auditoria, recomenda-se identificar contas administrativas sem MFA quando a tecnologia oferece suporte e verificar as exceções [docs/cis_controls_v8_1.md#2].", "sources": ["docs/cis_controls_v8_1.md#2", "docs/cis_controls_v8_1.md#3", "docs/cis_controls_v8_1.md#1", "docs/iso_27001_27002.md#2"], "tokens_in": 1366, "tokens_out": 111, "request_id": "5a741f73-6d54-45cf-8113-732ee51f0f9f"}
+HTTP 200
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Quais evidências podem ser utilizadas para auditar a gestão contínua de vulnerabilidades segundo o guia CIS?"}'
+{"answer": "Com base no guia CIS, as evidências sugeridas para auditar a gestão contínua de vulnerabilidades são:\n\n* Relatórios de varredura [docs/cis_controls_v8_1.md#3]\n* Registros de aplicação de patches [docs/cis_controls_v8_1.md#3]\n* Backlog de remediação [docs/cis_controls_v8_1.md#3]\n* Comprovação de retestes [docs/cis_controls_v8_1.md#3]", "sources": ["docs/cis_controls_v8_1.md#3", "docs/cis_controls_v8_1.md#2", "docs/iso_27001_27002.md#3", "docs/cis_controls_v8_1.md#4"], "tokens_in": 1267, "tokens_out": 121, "request_id": "d4705947-e6c0-4b12-8bef-02b0352731a6"}
+HTTP 200
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Por que a existência de backups não é suficiente para concluir que a recuperação funciona?"}'
+{"answer": "Com base nos trechos fornecidos, a existência de backups não é suficiente porque o auditor deve diferenciar a existência de backups da capacidade demonstrada de restauração [docs/cis_controls_v8_1.md#4]. Exercícios e testes documentados ajudam a avaliar se a organização realmente consegue recuperar informações e coordenar a resposta a eventos adversos [docs/cis_controls_v8_1.md#4].", "sources": ["docs/cis_controls_v8_1.md#4", "docs/cis_controls_v8_1.md#3", "docs/iso_27001_27002.md#4", "docs/iso_27001_27002.md#3"], "tokens_in": 1369, "tokens_out": 89, "request_id": "44221211-8d5f-4453-932e-ff2c743200d5"}
+HTTP 200
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Qual é o valor do orçamento de segurança da empresa para 2027?"}'
+{"answer": "Com base nos trechos fornecidos, não encontrei informações na base de dados sobre o valor do orçamento de segurança da empresa para 2027.", "sources": ["docs/iso_27001_27002.md#5", "docs/iso_27001_27002.md#1", "docs/iso_27001_27002.md#2", "docs/cis_controls_v8_1.md#1"], "tokens_in": 1254, "tokens_out": 32, "request_id": "fabcf82c-e850-431e-a99e-0311dc660bcb"}
+HTTP 200
+auditrag $ URL=$(terraform output -raw api_url)
+auditrag $ curl -sS --max-time 40 -w '\nHTTP %{http_code}\n' -X POST "$URL" -H 'Content-Type: application/json' -d '{"question":"Qual é o endereço da sede da empresa fictícia?"}'
+{"answer": "Não encontrei na base de dados informação sobre o endereço da sede da empresa fictícia.", "sources": ["docs/cis_controls_v8_1.md#1", "docs/iso_27001_27002.md#1", "docs/iso_27001_27002.md#2", "docs/iso_27001_27002.md#5"], "tokens_in": 1248, "tokens_out": 18, "request_id": "be7ef71d-a1d5-459a-a59b-a2329cf26402"}
+HTTP 200
+auditrag $ 
+auditrag $ 
+auditrag $ aws dynamodb scan --table-name "$(terraform output -raw log_table)" --output json --no-cli-pager > ~/auditrag-evidencias/dynamodb.json
+
+bash: /home/cloudshell-user/auditrag-evidencias/dynamodb.json: No such file or directory
+auditrag $ 
+auditrag $ mkdir -p ~/auditrag-evidencias
+~ $ 
+~ $ 
+~ $ ls -lh ~/auditrag-evidencias/
+total 32K
+-rw-r--r--. 1 cloudshell-user cloudshell-user   25 Dec  8 00:01 auditrag-ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 9.1K Dec  8 00:01 cloudwatch_ask.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 2.0K Dec  8 00:01 cloudwatch_ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user   41 Dec  8 00:02 commit.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 7.7K Dec  7 23:58 dynamodb.json
+~ $ ls -lh ~/auditrag-evidencias/
+total 32K
+-rw-r--r--. 1 cloudshell-user cloudshell-user   25 Dec  8 00:01 auditrag-ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 9.1K Dec  8 00:01 cloudwatch_ask.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 2.0K Dec  8 00:01 cloudwatch_ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user   41 Dec  8 00:02 commit.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 7.7K Dec  7 23:58 dynamodb.json
+~ $ ls -lh ~/T*_resultado.txt
+ls: cannot access '/home/cloudshell-user/T*_resultado.txt': No such file or directory
+~ $ ls -lh ~/auditrag-evidencias/
+total 32K
+-rw-r--r--. 1 cloudshell-user cloudshell-user   25 Dec  8 00:01 auditrag-ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 9.1K Dec  8 00:01 cloudwatch_ask.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 2.0K Dec  8 00:01 cloudwatch_ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user   41 Dec  8 00:02 commit.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 7.7K Dec  7 23:58 dynamodb.json
+~ $ tmux capture-pane -p -S - -J > ~/AuditRAG_CloudShell_Completo.txt
+~ $ ls -lh ~/auditrag-evidencias/
+total 32K
+-rw-r--r--. 1 cloudshell-user cloudshell-user   25 Dec  8 00:01 auditrag-ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 9.1K Dec  8 00:01 cloudwatch_ask.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 2.0K Dec  8 00:01 cloudwatch_ingest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user   41 Dec  8 00:02 commit.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 7.7K Dec  7 23:58 dynamodb.json
+~ $ ls -lh ~/
+total 24K
+drwxr-xr-x. 9 cloudshell-user cloudshell-user 4.0K Dec  7 23:33 auditrag
+-rw-r--r--. 1 cloudshell-user cloudshell-user 1.7K Dec  8 00:15 AuditRAG_CloudShell_Completo.txt
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4.0K Dec  8 00:02 auditrag-evidencias
+-rw-r--r--. 1 cloudshell-user cloudshell-user 4.4K Dec  8 00:02 AuditRAG_Evidencias.zip
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4.0K Dec  7 23:01 bin
+~ $ ls -lh ~/AuditRAG_CloudShell_Completo.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 1.7K Dec  8 00:15 /home/cloudshell-user/AuditRAG_CloudShell_Completo.txt
+~ $ wc -l ~/AuditRAG_CloudShell_Completo.txt
+39 /home/cloudshell-user/AuditRAG_CloudShell_Completo.txt
+~ $ history > ~/AuditRAG_Comandos.txt
+~ $ tmux list-panes -a -F 'Sessao=#{session_name} Painel=#{pane_id} Historico=#{history_size} Limite=#{history_limit}'
+Sessao=4d9b3a27-dbea-4b30-b615-f048634ca8ad Painel=%0 Historico=8 Limite=2000
+~ $ for p in $(tmux list-panes -a -F '#{pane_id}'); do tmux capture-pane -t "$p" -p -S - -E - -J > "$HOME/CloudShell_Painel_${p#%}.txt"; done
+~ $ ls -lh ~/CloudShell_Painel_*.txt
+-rw-r--r--. 1 cloudshell-user cloudshell-user 3.4K Dec  8 00:21 /home/cloudshell-user/CloudShell_Painel_0.txt
+~ $ wc -l ~/CloudShell_Painel_*.txt
+49 /home/cloudshell-user/CloudShell_Painel_0.txt
+~ $ zip -j ~/CloudShell_Historico.zip ~/CloudShell_Painel_*.txt
+  adding: CloudShell_Painel_0.txt (deflated 83%)
+~ $ 

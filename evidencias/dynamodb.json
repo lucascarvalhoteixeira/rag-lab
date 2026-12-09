@@ -1,0 +1,280 @@
+{
+    "Items": [
+        {
+            "ts": {
+                "N": "1796687039"
+            },
+            "question": {
+                "S": "Como um auditor pode verificar acessos de colaboradores desligados segundo o guia ISO?"
+            },
+            "latency_ms": {
+                "N": "1209"
+            },
+            "request_id": {
+                "S": "efac68ae-ad6e-4612-9e8a-c14ced925e91"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/iso_27001_27002.md#2"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#3"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#4"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#2"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "178"
+            },
+            "tokens_in": {
+                "N": "1480"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796687499"
+            },
+            "question": {
+                "S": "Quais evidências podem ser utilizadas para auditar a gestão contínua de vulnerabilidades segundo o guia CIS?"
+            },
+            "latency_ms": {
+                "N": "956"
+            },
+            "request_id": {
+                "S": "d4705947-e6c0-4b12-8bef-02b0352731a6"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/cis_controls_v8_1.md#3"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#2"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#3"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#4"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "121"
+            },
+            "tokens_in": {
+                "N": "1267"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796687435"
+            },
+            "question": {
+                "S": "O que o CIS recomenda avaliar sobre MFA em acessos remotos e administrativos?"
+            },
+            "latency_ms": {
+                "N": "1162"
+            },
+            "request_id": {
+                "S": "5a741f73-6d54-45cf-8113-732ee51f0f9f"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/cis_controls_v8_1.md#2"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#3"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#1"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#2"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "111"
+            },
+            "tokens_in": {
+                "N": "1366"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796686803"
+            },
+            "question": {
+                "S": "Qual é a finalidade da Declaração de Aplicabilidade (SoA) na ISO/IEC 27001?"
+            },
+            "latency_ms": {
+                "N": "951"
+            },
+            "request_id": {
+                "S": "d0d503f0-ed26-4d48-845b-377b4f797f81"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/iso_27001_27002.md#1"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#2"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#3"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#4"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "66"
+            },
+            "tokens_in": {
+                "N": "1565"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796687632"
+            },
+            "question": {
+                "S": "Qual é o endereço da sede da empresa fictícia?"
+            },
+            "latency_ms": {
+                "N": "1249"
+            },
+            "request_id": {
+                "S": "be7ef71d-a1d5-459a-a59b-a2329cf26402"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/cis_controls_v8_1.md#1"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#1"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#2"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#5"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "18"
+            },
+            "tokens_in": {
+                "N": "1248"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796687591"
+            },
+            "question": {
+                "S": "Qual é o valor do orçamento de segurança da empresa para 2027?"
+            },
+            "latency_ms": {
+                "N": "698"
+            },
+            "request_id": {
+                "S": "fabcf82c-e850-431e-a99e-0311dc660bcb"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/iso_27001_27002.md#5"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#1"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#2"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#1"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "32"
+            },
+            "tokens_in": {
+                "N": "1254"
+            }
+        },
+        {
+            "ts": {
+                "N": "1796687562"
+            },
+            "question": {
+                "S": "Por que a existência de backups não é suficiente para concluir que a recuperação funciona?"
+            },
+            "latency_ms": {
+                "N": "949"
+            },
+            "request_id": {
+                "S": "44221211-8d5f-4453-932e-ff2c743200d5"
+            },
+            "status": {
+                "S": "ok"
+            },
+            "sources": {
+                "L": [
+                    {
+                        "S": "docs/cis_controls_v8_1.md#4"
+                    },
+                    {
+                        "S": "docs/cis_controls_v8_1.md#3"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#4"
+                    },
+                    {
+                        "S": "docs/iso_27001_27002.md#3"
+                    }
+                ]
+            },
+            "tokens_out": {
+                "N": "89"
+            },
+            "tokens_in": {
+                "N": "1369"
+            }
+        }
+    ],
+    "Count": 7,
+    "ScannedCount": 7,
+    "ConsumedCapacity": null
+}
